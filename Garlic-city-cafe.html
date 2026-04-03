@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garlic City Cafe</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --garlic: #C8A951;
+    --garlic-dark: #8B6914;
+    --cream: #FDF6E3;
+    --brown: #3D2B1F;
+    --green: #4A6741;
+    --red: #8B2E2E;
+    --text: #2C1810;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(253,246,227,0.95);
+    border-bottom: 2px solid var(--garlic);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--brown);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--garlic-dark); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--brown);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--garlic-dark); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(200,169,81,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(74,103,65,0.1) 0%, transparent 50%),
+      var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 2px solid rgba(200,169,81,0.2);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 2px solid rgba(200,169,81,0.15);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.05;
+    color: var(--brown);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .hero h1 em { color: var(--garlic-dark); font-style: italic; display: block; }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--brown);
+    opacity: 0.7;
+    max-width: 480px;
+    margin: 1.2rem auto 2.5rem;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border-radius: 0.3rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--garlic-dark); color: #fff; }
+  .btn-primary:hover { background: var(--brown); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--brown); border: 2px solid var(--brown); }
+  .btn-outline:hover { background: var(--brown); color: #fff; transform: translateY(-2px); }
+
+  .divider { text-align: center; padding: 1.5rem; color: var(--garlic); font-size: 1.5rem; letter-spacing: 0.5rem; }
+
+  section { padding: 5rem 2rem; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--garlic-dark);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--brown);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-sub { color: var(--brown); opacity: 0.65; max-width: 500px; line-height: 1.8; font-weight: 300; }
+
+  .specials { background: var(--brown); color: var(--cream); }
+  .specials .section-label { color: var(--garlic); }
+  .specials .section-title { color: var(--cream); }
+  .specials .section-sub { color: var(--cream); opacity: 0.7; }
+  .specials-inner { max-width: 1100px; margin: 0 auto; }
+  .specials-header { margin-bottom: 3rem; }
+  .specials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .special-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,169,81,0.3);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .special-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--garlic);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .special-card:hover::before { transform: scaleX(1); }
+  .special-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+  .card-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .card-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--garlic); margin-bottom: 0.5rem; }
+  .card-desc { font-size: 0.9rem; line-height: 1.7; opacity: 0.75; font-weight: 300; }
+  .card-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(200,169,81,0.2);
+    color: var(--garlic);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+    font-weight: 700;
+  }
+
+  .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual {
+    background: var(--garlic);
+    border-radius: 0.5rem;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-visual::after {
+    content: 'Since 2007';
+    position: absolute;
+    bottom: 1.5rem; right: 1.5rem;
+    background: var(--brown);
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.3rem;
+    font-style: italic;
+  }
+  .about-facts { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+  .fact-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--garlic-dark); line-height: 1; }
+  .fact-label { font-size: 0.8rem; opacity: 0.6; margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .hours { background: #F5EDD4; }
+  .hours-inner { max-width: 900px; margin: 0 auto; }
+  .hours-header { margin-bottom: 3rem; }
+  .hours-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .hours-card { background: #fff; border-radius: 0.5rem; padding: 1.5rem; border-left: 4px solid var(--garlic); }
+  .hours-day { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--brown); margin-bottom: 0.3rem; }
+  .hours-time { font-size: 0.9rem; color: var(--garlic-dark); font-weight: 700; }
+  .hours-closed { color: #aaa; font-style: italic; }
+  .hours-note { margin-top: 2rem; padding: 1.2rem 1.5rem; background: var(--green); color: #fff; border-radius: 0.5rem; font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem; }
+
+  .contact { background: var(--brown); color: var(--cream); text-align: center; }
+  .contact .section-title { color: var(--cream); }
+  .contact .section-label { color: var(--garlic); }
+  .contact-inner { max-width: 700px; margin: 0 auto; }
+  .contact-info { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin: 3rem 0; }
+  .contact-item { text-align: center; }
+  .contact-item-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5; margin-bottom: 0.5rem; }
+  .contact-item-value { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--garlic); }
+
+  footer { background: #1A0F0A; color: rgba(253,246,227,0.5); text-align: center; padding: 2rem; font-size: 0.8rem; letter-spacing: 0.05em; }
+  footer span { color: var(--garlic); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 700px) {
+    .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Garlic City <span>Cafe</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-badge">Gilroy's Garlic Capital · Est. 2007</div>
+    <h1>Bold Flavors,<em>Garlic Soul.</em></h1>
+    <p class="hero-sub">Family-run since 2007, we celebrate Gilroy's greatest gift — garlic — in every dish we serve. Breakfast, lunch & dinner done right.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">See Our Menu</a>
+      <a href="#hours" class="btn btn-outline">Hours & Location</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<section class="specials" id="menu">
+  <div class="specials-inner">
+    <div class="specials-header">
+      <div class="section-label">What We're Known For</div>
+      <h2 class="section-title">The Garlic City Classics</h2>
+      <p class="section-sub">From our legendary cream of garlic soup to the one-of-a-kind garlic ice cream — there's nothing else like it in the valley.</p>
+    </div>
+    <div class="specials-grid">
+      <div class="special-card">
+        <div class="card-icon">🍲</div>
+        <div class="card-name">Cream of Garlic Soup</div>
+        <div class="card-desc">Our most beloved dish. Rich, velvety, and deeply savory — reviewers call it the best soup they've ever had.</div>
+        <div class="card-tag">Fan Favorite</div>
+      </div>
+      <div class="special-card">
+        <div class="card-icon">🍔</div>
+        <div class="card-name">Garlic City Burger</div>
+        <div class="card-desc">A bold, garlic-infused burger that puts everything else to shame. Paired perfectly with our signature garlic fries.</div>
+        <div class="card-tag">Must Try</div>
+      </div>
+      <div class="special-card">
+        <div class="card-icon">🍦</div>
+        <div class="card-name">Garlic Ice Cream</div>
+        <div class="card-desc">Yes, really. Roasted garlic flavor in luscious, creamy ice cream from Santa Cruz. A true Gilroy experience.</div>
+        <div class="card-tag">Only in Gilroy</div>
+      </div>
+      <div class="special-card">
+        <div class="card-icon">🥣</div>
+        <div class="card-name">Eggs Benedict</div>
+        <div class="card-desc">A breakfast classic done with the care and quality of a family kitchen. Perfect start to any morning.</div>
+        <div class="card-tag">Breakfast</div>
+      </div>
+      <div class="special-card">
+        <div class="card-icon">🥗</div>
+        <div class="card-name">Goat Cheese Beet Salad</div>
+        <div class="card-desc">Fresh, vibrant, and beautifully balanced. Our salads prove garlic isn't the only star on the menu.</div>
+        <div class="card-tag">Fresh & Light</div>
+      </div>
+      <div class="special-card">
+        <div class="card-icon">🍝</div>
+        <div class="card-name">Prawn Fettuccini</div>
+        <div class="card-desc">Generous portions, fresh pasta, and sauces made with the care you'd expect from a family kitchen.</div>
+        <div class="card-tag">Dinner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual">🧄</div>
+    <div>
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Diego & Margarita's Kitchen</h2>
+      <p class="section-sub">Since 2007, Diego and Margarita have poured their hearts into Garlic City Cafe. Located in the heart of Gilroy — the Garlic Capital of the World — we bring bold, honest flavors to every plate. Whether you're a local or just passing through on Monterey Road, you're always welcome at our table.</p>
+      <div class="about-facts">
+        <div>
+          <div class="fact-num">17+</div>
+          <div class="fact-label">Years Serving Gilroy</div>
+        </div>
+        <div>
+          <div class="fact-num">#1</div>
+          <div class="fact-label">Restaurant in Gilroy</div>
+        </div>
+        <div>
+          <div class="fact-num">860+</div>
+          <div class="fact-label">Five Star Reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hours" id="hours">
+  <div class="hours-inner">
+    <div class="hours-header">
+      <div class="section-label">When to Visit</div>
+      <h2 class="section-title">Hours & Location</h2>
+    </div>
+    <div class="hours-grid">
+      <div class="hours-card">
+        <div class="hours-day">Monday</div>
+        <div class="hours-time hours-closed">Closed</div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-day">Tuesday – Wednesday</div>
+        <div class="hours-time">8:00 AM – 3:00 PM</div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-day">Thursday – Saturday</div>
+        <div class="hours-time">8:00 AM – 7:00 PM</div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-day">Sunday</div>
+        <div class="hours-time">8:00 AM – 1:00 PM</div>
+      </div>
+    </div>
+    <div class="hours-note">
+      📍 <span>7461 Monterey Rd, Gilroy, CA 95020 · Parking available in front and rear lot · Outdoor seating available</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Come Find Us</div>
+    <h2 class="section-title">We'd Love to See You</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-item-label">Phone</div>
+        <div class="contact-item-value">(408) 847-7744</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Address</div>
+        <div class="contact-item-value">7461 Monterey Rd, Gilroy</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Reservations</div>
+        <div class="contact-item-value">Call to Book</div>
+      </div>
+    </div>
+    <a href="tel:4088477744" class="btn btn-primary">Call to Reserve a Table</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Garlic City Cafe</span> · 7461 Monterey Rd, Gilroy, CA · The Garlic Capital of the World</p>
+</footer>
+
+</body>
+</html>
